@@ -1,0 +1,26 @@
+@page
+@model Northside.Pages.Customers.IndexModel
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<h1>Customers</h1>
+
+<form method="post" class="box">
+    <div asp-validation-summary="All" class="error"></div>
+    <label asp-for="Input.Name">Name</label>
+    <input asp-for="Input.Name" />
+    <label asp-for="Input.Phone">Phone</label>
+    <input asp-for="Input.Phone" />
+    <label asp-for="Input.Email">Email</label>
+    <input asp-for="Input.Email" type="email" />
+    <p><button type="submit">Add customer</button></p>
+</form>
+
+<table>
+    <tr><th>Name</th><th>Phone</th><th>Email</th></tr>
+    @foreach (var c in Model.Customers)
+    {
+        <tr><td>@c.Name</td><td>@c.Phone</td><td>@c.Email</td></tr>
+    }
+</table>

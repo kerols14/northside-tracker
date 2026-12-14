@@ -1,0 +1,35 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+
+<div class="cards">
+    <div class="card"><div>Orders waiting for pickup</div><div class="big">@Model.WaitingOrders</div></div>
+    <div class="card"><div>Products to reorder</div><div class="big">@Model.LowStock.Count</div></div>
+    <div class="card"><div>Sales in the last 30 days</div><div class="big">@Model.SalesLast30Days.ToString("C")</div></div>
+</div>
+
+<h2>Reorder now</h2>
+@if (Model.LowStock.Count == 0)
+{
+    <p>Every product is above its reorder level.</p>
+}
+else
+{
+    <table>
+        <tr><th>Product</th><th>Supplier</th><th class="num">In stock</th><th class="num">Reorder level</th><th></th></tr>
+        @foreach (var p in Model.LowStock)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.SupplierName</td>
+                <td class="num low">@p.StockQty</td>
+                <td class="num">@p.ReorderLevel</td>
+                <td><a href="/Products/Stock?id=@p.ProductId">Record delivery</a></td>
+            </tr>
+        }
+    </table>
+}

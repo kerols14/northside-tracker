@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Northside Beans</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <strong>Northside Beans</strong>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/Orders">Orders</a>
+            <a href="/Products">Products</a>
+            <a href="/Customers">Customers</a>
+        </nav>
+    </header>
+    <main>
+        @if (TempData["Message"] is string message)
+        {
+            <p class="flash">@message</p>
+        }
+        @RenderBody()
+    </main>
+</body>
+</html>

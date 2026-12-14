@@ -1,0 +1,22 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1f2328; background: #f6f7f9; }
+header { display: flex; gap: 2rem; align-items: center; padding: 0.9rem 2rem; background: #3b2a20; color: #fff; }
+header nav a { color: #f3e7dc; margin-right: 1.2rem; text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+main { max-width: 1000px; margin: 1.5rem auto; padding: 0 1.5rem; }
+h1 { font-size: 1.5rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 1.5rem; }
+th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid #e3e5e8; }
+th { background: #f0f1f3; font-weight: 600; }
+td.num, th.num { text-align: right; }
+.low { color: #b42318; font-weight: 600; }
+.cards { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.card { background: #fff; padding: 1rem 1.2rem; border: 1px solid #e3e5e8; border-radius: 8px; min-width: 160px; }
+.card .big { font-size: 1.8rem; font-weight: 700; }
+form.inline { display: inline; }
+form.box { background: #fff; padding: 1rem 1.2rem; border: 1px solid #e3e5e8; border-radius: 8px; margin-bottom: 1.5rem; }
+label { display: block; margin: 0.6rem 0 0.2rem; font-weight: 600; }
+input, select { padding: 0.4rem; font-size: 1rem; }
+button, .button { padding: 0.4rem 0.9rem; font-size: 0.95rem; border: 1px solid #3b2a20; background: #3b2a20; color: #fff; border-radius: 6px; cursor: pointer; text-decoration: none; }
+button.secondary { background: #fff; color: #3b2a20; }
+.error { color: #b42318; }
+.flash { background: #e7f5ec; border: 1px solid #a6d9b8; padding: 0.6rem 0.9rem; border-radius: 6px; }

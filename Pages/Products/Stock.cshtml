@@ -1,0 +1,44 @@
+@page
+@model Northside.Pages.Products.StockModel
+@{
+    ViewData["Title"] = "Stock: " + Model.Product.Name;
+}
+
+<h1>@Model.Product.Name</h1>
+<p>
+    In stock: <strong class="@(Model.Product.IsLow ? "low" : "")">@Model.Product.StockQty</strong>
+    · Reorder level: @Model.Product.ReorderLevel
+    · Supplier: @Model.Product.SupplierName
+</p>
+
+<form method="post" class="box" asp-route-id="@Model.Product.ProductId">
+    <div asp-validation-summary="All" class="error"></div>
+
+    <label asp-for="Input.Reason">What happened?</label>
+    <select asp-for="Input.Reason">
+        <option value="Delivery">A delivery arrived (add to stock)</option>
+        <option value="Recount">I counted the shelf (set stock to the count)</option>
+    </select>
+
+    <label asp-for="Input.Quantity">Quantity received, or the new count</label>
+    <input asp-for="Input.Quantity" />
+
+    <label asp-for="Input.ChangedBy">Your name</label>
+    <input asp-for="Input.ChangedBy" />
+
+    <p><button type="submit">Save</button></p>
+</form>
+
+<h2>Stock history</h2>
+<table>
+    <tr><th>When</th><th>Reason</th><th class="num">Change</th><th>By</th></tr>
+    @foreach (var c in Model.History)
+    {
+        <tr>
+            <td>@c.ChangedAt</td>
+            <td>@c.Reason</td>
+            <td class="num">@(c.QtyChange > 0 ? "+" : "")@c.QtyChange</td>
+            <td>@c.ChangedBy</td>
+        </tr>
+    }
+</table>

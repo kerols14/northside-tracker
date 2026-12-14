@@ -1,0 +1,29 @@
+@page
+@model Northside.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h1>Products</h1>
+<p><a class="button" href="/Products/Create">Add a product</a></p>
+
+<table>
+    <tr><th>Product</th><th>Category</th><th>Supplier</th><th class="num">Price</th><th class="num">In stock</th><th class="num">Reorder at</th><th></th></tr>
+    @foreach (var p in Model.Products)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>@p.Category</td>
+            <td>@p.SupplierName</td>
+            <td class="num">@p.UnitPrice.ToString("C")</td>
+            <td class="num @(p.IsLow ? "low" : "")">@p.StockQty</td>
+            <td class="num">@p.ReorderLevel</td>
+            <td>
+                <a href="/Products/Stock?id=@p.ProductId">Stock</a>
+                <form class="inline" method="post" asp-page-handler="Retire" asp-route-id="@p.ProductId">
+                    <button class="secondary" type="submit">Retire</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

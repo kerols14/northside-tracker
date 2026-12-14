@@ -1,0 +1,39 @@
+@page
+@model Northside.Pages.Products.CreateModel
+@{
+    ViewData["Title"] = "Add a product";
+}
+
+<h1>Add a product</h1>
+
+<form method="post" class="box">
+    <div asp-validation-summary="All" class="error"></div>
+
+    <label asp-for="Input.Name">Name</label>
+    <input asp-for="Input.Name" />
+
+    <label asp-for="Input.Category">Category</label>
+    <input asp-for="Input.Category" list="categories" />
+    <datalist id="categories">
+        <option value="Coffee"></option>
+        <option value="Brewing gear"></option>
+        <option value="Merch"></option>
+    </datalist>
+
+    <label asp-for="Input.SupplierId">Supplier</label>
+    <select asp-for="Input.SupplierId">
+        @foreach (var s in Model.Suppliers)
+        {
+            <option value="@s.SupplierId">@s.Name</option>
+        }
+    </select>
+
+    <label asp-for="Input.UnitPrice">Price ($)</label>
+    <input asp-for="Input.UnitPrice" step="0.01" />
+
+    <label asp-for="Input.ReorderLevel">Reorder level</label>
+    <input asp-for="Input.ReorderLevel" />
+
+    <p><button type="submit">Save product</button></p>
+</form>
+<p>New products start with 0 in stock. Record a delivery to add stock.</p>

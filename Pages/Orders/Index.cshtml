@@ -1,0 +1,46 @@
+@page
+@model Northside.Pages.Orders.IndexModel
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h1>Orders</h1>
+<p>
+    <a class="button" href="/Orders/Create">New order</a>
+    &nbsp;
+    @if (Model.ShowAll)
+    {
+        <a href="/Orders">Show only orders waiting for pickup</a>
+    }
+    else
+    {
+        <a href="/Orders?all=true">Show all orders</a>
+    }
+</p>
+
+<table>
+    <tr><th>#</th><th>Customer</th><th>Placed</th><th class="num">Items</th><th class="num">Total</th><th>Status</th><th></th></tr>
+    @foreach (var o in Model.Orders)
+    {
+        <tr>
+            <td><a href="/Orders/Details?id=@o.OrderId">@o.OrderId</a></td>
+            <td>@o.CustomerName</td>
+            <td>@o.CreatedAt</td>
+            <td class="num">@o.ItemCount</td>
+            <td class="num">@o.Total.ToString("C")</td>
+            <td>@o.Status</td>
+            <td>
+                @if (o.Status != "Picked up")
+                {
+                    <form class="inline" method="post" asp-page-handler="Advance" asp-route-id="@o.OrderId">
+                        <button type="submit">@(o.Status == "Open" ? "Mark ready" : "Mark picked up")</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+</table>
+@if (Model.Orders.Count == 0)
+{
+    <p>No orders waiting for pickup.</p>
+}

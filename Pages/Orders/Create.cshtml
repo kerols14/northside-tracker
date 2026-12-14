@@ -1,0 +1,43 @@
+@page
+@model Northside.Pages.Orders.CreateModel
+@{
+    ViewData["Title"] = "New order";
+}
+
+<h1>New order</h1>
+
+<form method="post" class="box">
+    <div asp-validation-summary="All" class="error"></div>
+
+    <label for="CustomerId">Customer</label>
+    <select id="CustomerId" name="CustomerId">
+        @foreach (var c in Model.Customers)
+        {
+            <option value="@c.CustomerId" selected="@(c.CustomerId == Model.CustomerId)">@c.Name</option>
+        }
+    </select>
+    <p><a href="/Customers">Customer not listed? Add them first.</a></p>
+
+    <table>
+        <tr><th>Product</th><th>Quantity</th></tr>
+        @for (int i = 0; i < Model.Lines.Count; i++)
+        {
+            <tr>
+                <td>
+                    <select name="Lines[@i].ProductId">
+                        <option value="0">(none)</option>
+                        @foreach (var p in Model.Products)
+                        {
+                            <option value="@p.ProductId" selected="@(p.ProductId == Model.Lines[i].ProductId)">
+                                @p.Name · @p.UnitPrice.ToString("C") · @p.StockQty in stock
+                            </option>
+                        }
+                    </select>
+                </td>
+                <td><input name="Lines[@i].Quantity" type="number" min="0" value="@Model.Lines[i].Quantity" /></td>
+            </tr>
+        }
+    </table>
+
+    <p><button type="submit">Save order</button></p>
+</form>
