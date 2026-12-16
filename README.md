@@ -57,3 +57,5 @@ Two places worth reading closely, because interviewers like to ask about them:
 - Search and filter the orders list by customer or date.
 - Store money as whole cents (INTEGER) instead of REAL to avoid rounding errors.
 - Add staff logins with ASP.NET Core Identity.
+
+**Topics:** C# · ASP.NET Core · SQL · database design
